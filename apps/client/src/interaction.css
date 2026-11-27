@@ -1,0 +1,171 @@
+.rg-content:focus { outline: none; }
+
+.lh-screen-enter { animation: lh-screen-in 240ms cubic-bezier(.2,.75,.25,1); }
+.lh-tab-enter { animation: lh-screen-in 180ms ease-out; }
+[data-guided-navigation].lh-screen-enter,
+[data-guided-navigation] :is(.lh-screen-enter, .lh-tab-enter) { animation: none; }
+
+.lh-guided-pending {
+  margin: 24px auto;
+  padding: 12px 20px;
+  text-align: center;
+  color: var(--muted, #53665a);
+}
+
+.rg-nav-item,
+.rg-detail-nav button {
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.rg-button > svg:not(.spin),
+.rg-card-bottom > svg { transition: transform 180ms ease-out; }
+
+.rg-button:active:not(:disabled),
+.rg-opportunity-card:active { transform: scale(.98); }
+
+.rg-header-host.rg-primary {
+  background: #244e3b;
+  border-color: #244e3b;
+  box-shadow: 0 2px 4px #244e3b22;
+}
+
+@media (hover: hover) {
+  .rg-button:hover:not(:disabled) > .lucide-arrow-right { transform: translateX(3px); }
+  .rg-header-host:hover > .lucide-plus { transform: rotate(90deg); }
+  .rg-opportunity-card:hover .rg-card-bottom > svg { transform: translate(2px,-2px); }
+}
+
+.rg-dialog-overlay { animation: lh-fade-in 160ms ease-out; }
+.rg-dialog { animation: lh-dialog-in 210ms cubic-bezier(.2,.75,.25,1); }
+.lh-host-dialog { animation-duration: 270ms; }
+.lh-host-dialog > header { justify-content: flex-start; }
+.lh-host-dialog > header .rg-icon-button { margin-left: auto; flex: none; }
+.lh-host-dialog-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  color: #e4efd6;
+  background: #28533e;
+  animation: lh-icon-in 320ms 50ms both cubic-bezier(.2,.8,.3,1.15);
+}
+
+.rg-signup-status {
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: #31563c;
+  background: #eef5e7;
+}
+
+.lh-role-complete { animation: lh-screen-in 240ms ease-out; }
+
+.rg-toast {
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  animation: lh-toast-in 230ms cubic-bezier(.2,.75,.25,1);
+}
+
+.rg-toast .lh-notice-icon { display: grid; flex: none; place-items: center; }
+.rg-toast.lh-notice-milestone {
+  padding: 12px 17px 12px 12px;
+  border-radius: 12px;
+  background: #244e3b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lh-notice-milestone .lh-notice-icon {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #dcebc5;
+  animation: lh-icon-in 350ms 70ms both cubic-bezier(.2,.8,.3,1.15);
+}
+
+.lh-notice-milestone .lh-notice-icon svg { color: #244e3b; }
+.rg-toast.lh-notice-error { background: #70382f; border-color: #8c4e43; }
+.lh-notice-error .lh-notice-icon svg { color: #ffe3d7; }
+
+@keyframes lh-screen-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lh-fade-in {
+  from { opacity: 0; }
+}
+@keyframes lh-dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes lh-icon-in {
+  from { opacity: 0; transform: scale(.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes lh-toast-in {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.rg-opportunity-card,
+.rg-my-card,
+.lh-organizer-action-row,
+.lh-next-badge {
+  transition: transform 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms ease, border-color 180ms ease;
+}
+@media (hover: hover) {
+  .rg-opportunity-card:hover,
+  .rg-my-card:hover,
+  .lh-organizer-action-row:hover,
+  .lh-next-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px #1c422c14;
+  }
+}
+.rg-toast.lh-notice-milestone {
+  box-shadow: 0 12px 26px #173c2838;
+  overflow: hidden;
+}
+.rg-signup-status.lh-role-complete svg { animation: lh-icon-in 360ms cubic-bezier(.2,.8,.3,1.2) both; }
+.lh-notice-milestone .lh-notice-icon {
+  box-shadow: 0 0 0 0 #dcebc570;
+  animation: lh-icon-in 350ms 70ms both cubic-bezier(.2,.8,.3,1.15), lh-milestone-pulse 1.8s ease-out 2;
+}
+@keyframes lh-milestone-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 #dcebc565; }
+  60% { box-shadow: 0 0 0 8px transparent; }
+}
+
+@media (max-width: 760px) {
+  .rg-logo { --lh-mark-size: 31px; }
+  .lh-host-dialog-icon { width: 36px; height: 36px; border-radius: 10px; }
+  .lh-host-dialog-icon > svg { width: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-screen-enter,
+  .lh-tab-enter,
+  .rg-dialog-overlay,
+  .rg-dialog,
+  .lh-host-dialog-icon,
+  .lh-role-complete,
+  .lh-role-complete svg,
+  .rg-toast,
+  .lh-notice-milestone .lh-notice-icon { animation: none !important; }
+
+  .rg-opportunity-card,
+  .rg-my-card,
+  .lh-organizer-action-row,
+  .lh-next-badge { transition: none !important; }
+
+  .rg-button:active:not(:disabled),
+  .rg-opportunity-card:active,
+  .rg-opportunity-card:hover,
+  .rg-my-card:hover,
+  .lh-organizer-action-row:hover,
+  .lh-next-badge:hover,
+  .rg-button:hover:not(:disabled) > .lucide-arrow-right,
+  .rg-header-host:hover > .lucide-plus,
+  .rg-opportunity-card:hover .rg-card-bottom > svg { transform: none; }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@localhands/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LocalHands Windows desktop wrapper powered by Tauri 2",
+  "scripts": {
+    "prepare:dist": "node scripts/prepare-dist.mjs",
+    "dev": "tauri dev",
+    "build": "node scripts/prepare-dist.mjs && tauri build"
+  }
+}

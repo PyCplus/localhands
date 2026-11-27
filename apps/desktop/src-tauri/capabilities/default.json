@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default desktop capabilities for the LocalHands main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

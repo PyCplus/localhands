@@ -1,0 +1,8 @@
+.lh-partner-grid { display: grid; gap: 12px; margin: 14px 0; }
+.lh-partner-card { border: 1px solid #d7e2cc; border-radius: 11px; padding: 15px; background: #fbfcf8; display: grid; gap: 8px; }
+.lh-partner-card.revoked, .lh-partner-card.stale { border-color: #e2c58d; background: #fff9ec; }
+.lh-partner-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.lh-partner-head h3, .lh-partner-head h4 { margin: 0; font-size: 15px; color: #244330; }
+.lh-partner-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 11px; color: #4a5f47; }
+.lh-partner-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.lh-partner-ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: #5b7157; }

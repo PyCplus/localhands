@@ -1,0 +1,41 @@
+.lh-settings { max-width: 780px; }
+.lh-settings-header { display: flex; align-items: center; gap: 13px; margin: 4px 0 21px; }
+.lh-settings-header > svg { color: var(--lh-action); }
+.lh-settings-header h1 { margin: 0 0 3px; }
+.lh-settings-header p, .lh-settings-panel p { margin: 0; color: var(--lh-muted); }
+.lh-settings-panel h2 { display: flex; gap: 8px; align-items: center; margin: 0 0 12px; }
+.lh-theme-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; max-width: 410px; }
+.lh-theme-option { position: relative; display: grid; gap: 8px; border: 1px solid var(--lh-line); border-radius: 11px; padding: 10px; cursor: pointer; }
+.lh-theme-option:has(:checked) { border-color: var(--lh-action); box-shadow: inset 0 0 0 1px var(--lh-action); }
+.lh-theme-option input { position: absolute; bottom: 10px; right: 10px; accent-color: var(--lh-action); }
+.lh-theme-option > span:last-child { display: flex; align-items: center; gap: 6px; padding-right: 18px; }
+.lh-theme-swatch { display: grid; grid-template-columns: .55fr 1fr; grid-template-rows: 14px 1fr; gap: 5px; height: 74px; border-radius: 6px; padding: 7px; }
+.lh-theme-swatch.light { background: #eff6eb; }
+.lh-theme-swatch.dark { background: #101c16; }
+.lh-theme-swatch i { grid-column: 1/-1; display: block; border-radius: 4px; background: #adc8ae; }
+.lh-theme-swatch b { border-radius: 4px; background: #d4e6d0; }
+.lh-theme-swatch b:last-child { background: #fffdf6; }
+.lh-theme-swatch.dark i { background: #438671; }
+.lh-theme-swatch.dark b { background: #273d30; }
+.lh-theme-swatch.dark b:last-child { background: #192c21; }
+.lh-notification-row { padding: 7px 0 14px; margin: 14px 0 12px; border: 0; border-bottom: 1px solid var(--lh-line); }
+.lh-notification-row legend { font-weight: 750; }
+.lh-notification-row .lh-actions { gap: 20px; margin-top: 4px; }
+.lh-notification-row label:has(:disabled) { opacity: .65; }
+.lh-email-verification { display: grid; gap: 8px; padding: 13px; border-radius: 10px; background: var(--lh-sage); }
+.lh-email-verification>span { display: flex; align-items: center; gap: 7px; }
+.lh-email-verification input { max-width: 260px; }
+.lh-email-verification small { color: var(--lh-muted); }
+.lh-settings-profile { margin-top: 17px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 13px; }
+.lh-settings-profile h2 { margin-bottom: 5px; }
+.lh-settings-reveal { margin-top: 17px; display: grid; gap: 14px; }
+.lh-reveal-style-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.lh-reveal-style-card { position: relative; display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--lh-line); border-radius: 11px; padding: 12px; cursor: pointer; background: transparent; }
+.lh-reveal-style-card:has(:checked) { border-color: var(--lh-action); box-shadow: inset 0 0 0 1px var(--lh-action); }
+.lh-reveal-style-card input { margin-top: 3px; accent-color: var(--lh-action); flex: none; }
+.lh-reveal-style-card span { display: grid; gap: 3px; min-width: 0; }
+.lh-reveal-style-card strong { font-size: 13px; }
+.lh-reveal-style-card small { color: var(--lh-muted); font-size: 11px; line-height: 1.45; }
+.lh-settings-dev-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--lh-line); }
+.lh-settings-dev-row small { color: var(--lh-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 10px; }
+@media (max-width: 720px) { .lh-reveal-style-options { grid-template-columns: 1fr; } }

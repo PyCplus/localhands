@@ -1,0 +1,1 @@
+{"expo":{"name":"LocalHands","slug":"localhands","scheme":"localhands","version":"0.1.0","web":{"output":"single","bundler":"metro","name":"LocalHands"},"plugins":["expo-router"],"experiments":{"typedRoutes":true}}}

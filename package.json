@@ -1,0 +1,20 @@
+{
+  "name": "localhands-workspace",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev:client": "pnpm --filter @localhands/client start --web --port 8081",
+    "dev:api": "node scripts/api.mjs",
+    "build:web": "pnpm --filter @localhands/client export:web",
+    "typecheck": "pnpm --filter @localhands/client typecheck",
+    "test": "node scripts/api.mjs test",
+    "release:audit": "node scripts/api.mjs release:audit",
+    "rehearse:hosted": "node scripts/api.mjs rehearse",
+    "demo": "node scripts/api.mjs demo",
+    "demo:check": "node scripts/api.mjs demo:check",
+    "notifications:run": "node scripts/api.mjs notifications",
+    "start": "node scripts/api.mjs",
+    "setup:app": "node scripts/setup.mjs",
+    "test:tours": "node --experimental-strip-types --test scripts/tour-contracts.test.mjs"
+  }
+}

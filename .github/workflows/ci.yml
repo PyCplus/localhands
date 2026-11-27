@@ -1,0 +1,41 @@
+name: Verify LocalHands
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: 0.13.6
+          python-version: '3.12'
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --project services/api --frozen
+      - run: pnpm typecheck
+      - run: uv run --project services/api pytest services/api/tests -q
+      - run: pnpm build:web
+      - name: Rehearse the release image with the restricted PostgreSQL login
+        run: |
+          set -euo pipefail
+          docker network create release-network
+          docker run -d --name database --network release-network -e POSTGRES_HOST_AUTH_METHOD=trust postgis/postgis:16-3.5
+          docker build -t localhands:ci .
+          for attempt in {1..30}; do
+            docker exec database pg_isready -h 127.0.0.1 -U postgres && break
+            sleep 2
+          done
+          docker exec database createdb -U postgres -T template0 rehearsal
+          docker exec database psql -U postgres -d rehearsal -v ON_ERROR_STOP=1 -c 'CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA extensions;'
+          for migration in infra/supabase/migrations/*.sql; do
+            docker exec -i database psql -q -U postgres -d rehearsal -v ON_ERROR_STOP=1 < "$migration"
+          done
+          docker exec database psql -U postgres -d rehearsal -c 'ALTER ROLE relaygraph_app LOGIN;'
+          docker run -d --name web --network release-network -p 127.0.0.1:8038:8000 -e LOCALHANDS_PUBLIC_RELEASE=1 -e COOKIE_SECURE=false -e DATABASE_SCHEMA=relaygraph -e DATABASE_URL=postgresql+psycopg://relaygraph_app@database/rehearsal localhands:ci
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8038/v1/health
+          uv run --project services/api python scripts/hosted_program_rehearsal.py --base-url http://127.0.0.1:8038

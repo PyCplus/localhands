@@ -1,0 +1,18 @@
+{$LOCALHANDS_SITE:localhands.ameliorateconditions.com} {
+    @landing path /demo /demo/
+    handle @landing {
+        rewrite * /
+        reverse_proxy web:8000
+    }
+
+    handle_path /demo/* {
+        reverse_proxy demo:8000 {
+            header_up -Authorization
+            header_up Cookie "(^|; *)relaygraph_session=[^;]*" ""
+        }
+    }
+
+    handle {
+        reverse_proxy web:8000
+    }
+}

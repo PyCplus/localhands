@@ -1,0 +1,32 @@
+.lh-header-identity { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.lh-sandbox-badge {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border: 1px solid #b3cfba; border-radius: 999px; background: #e8f4e7; color: #234734;
+  font: inherit; font-size: 10px; font-weight: 800; letter-spacing: .045em;
+  min-height: 30px; padding: 0 9px; white-space: nowrap; cursor: pointer;
+}
+.lh-sandbox-badge:hover { background: #dcefdc; }
+.lh-sandbox-badge:focus-visible { outline: 2px solid #176f50; outline-offset: 2px; }
+.lh-sandbox-guide { margin-bottom: 12px; }
+.lh-sandbox-steps h3, .lh-sandbox-host h3 { display: flex; align-items: center; gap: 7px; color: #214f38; }
+.lh-sandbox-steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr)); gap: 9px; margin-top: 11px; }
+.lh-sandbox-steps article { padding: 12px; border: 1px solid #dce7d4; border-radius: 9px; background: #fdfdf8; }
+.lh-sandbox-steps h3, .lh-sandbox-host h3 { margin: 0 0 7px; }
+.lh-sandbox-steps p, .lh-sandbox-host p { line-height: 1.55; color: #405a47; margin: 0 0 10px; }
+.lh-sandbox-steps .rg-text-button { margin-top: 9px; }
+.lh-sandbox-tool-actions { margin-top: 12px; }
+.community-app.lh-planner-dialog { min-height: 0; background: transparent; }
+@media(max-width:760px) {
+  .lh-header-identity:has(.lh-sandbox-badge) { flex-direction: column; align-items: flex-start; gap: 4px; padding: 3px 0; }
+  .lh-header-identity .lh-sandbox-badge { line-height: 1.1; min-height: 22px; padding: 2px 7px; font-size: 9px; }
+}
+.lh-idea-area .rg-form-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); }
+.lh-idea-row { padding: 12px 0; border-top: 1px solid #dce8da; }
+.lh-idea-row summary { cursor: pointer; padding: 8px 0; }
+.lh-idea-row summary span { margin-left: 8px; color: #48694f; font-size: 12px; }
+.lh-idea-row ul { margin: 6px 0 14px; padding-left: 22px; color: #405a47; overflow-wrap: anywhere; }
+.lh-idea-row li { margin: 6px 0; }
+.lh-idea-answer { border: 1px solid #dce8da; border-radius: 9px; padding: 12px; margin: 0 0 12px; min-width: 0; }
+.lh-idea-answer legend { color: #254c37; padding: 0 6px; font-weight: 700; }
+#lh-ballot { scroll-margin-top: 100px; }
+.lh-recruitment-note { margin-top: 10px; }

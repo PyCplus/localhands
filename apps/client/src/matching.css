@@ -1,0 +1,33 @@
+.lh-matching-preferences{margin:24px 0;padding:20px;border:1px solid #dbe5d3;background:#f5f8f0;border-radius:12px}
+.lh-matching-preferences h3{margin:0 0 9px;color:#2d4c37;font-size:17px}
+.lh-matching-preferences p{color:#53694f;font-size:12px;line-height:1.8}
+.lh-preference-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;margin-top:18px}
+.lh-for-you,.lh-host-matching,.lh-invitations{margin-bottom:24px}
+.lh-recommendations{display:grid;gap:0}
+.lh-recommendation{display:flex;align-items:center;gap:15px;padding:19px 0;border-top:1px solid #e2e9da}
+.lh-recommendation>div{flex:1;min-width:0}
+.lh-recommendation h3{margin:0 0 5px;font-size:15px;color:#294731}
+.lh-recommendation p{font-size:12px;line-height:1.8;color:#53694f;margin:9px 0 0}
+.lh-recommendation small,.lh-match-locality{font-size:11px;color:#63785b;line-height:1.8}
+.lh-match-locality{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
+.lh-match-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e6eedc;color:#47704a}
+.lh-match-empty{display:flex;align-items:flex-start;gap:15px;padding:18px 0;color:#426243}
+.lh-match-empty h3{font-size:15px;margin:0 0 8px}
+.lh-match-empty p,.lh-matching-footnote{font-size:12px;line-height:1.8;color:#5c7054}
+.lh-matching-footnote button{padding:0;border:0;background:none;color:#315b41;text-decoration:underline;font:inherit;cursor:pointer}
+.lh-recruitment-summary{display:flex;gap:20px;flex-wrap:wrap;padding:15px;background:#edf3e6;border-radius:8px;font-size:12px;color:#47613d;margin:16px 0}
+.lh-unfilled{padding:13px 15px;background:#f7f3e8;border-radius:7px;font-size:12px;line-height:1.9;color:#756247}
+.lh-unfilled strong{display:block}
+.lh-pending-invites{margin-top:20px;border-top:1px solid #dce6d2;padding-top:20px}
+.lh-pending-invites h3{font-size:15px;color:#355640}
+.lh-pending-invites>div{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;padding-top:10px}
+.lh-invitation{padding:18px 0;border-top:1px solid #dce6d2;margin-top:18px}
+.lh-invitation h3{font-size:17px;margin:0 0 8px;color:#2f513c}
+.lh-invitation>strong{font-size:12px}
+.lh-invitation p{font-size:12px;line-height:1.8;color:#53694f}
+.lh-invitation-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.lh-matching-status{display:flex;align-items:center;gap:8px;font-size:12px;color:#4e6848}
+@media(max-width:760px){.lh-preference-grid{grid-template-columns:1fr;gap:0}.lh-matching-preferences{padding:16px}.lh-recommendation{align-items:flex-start;flex-wrap:wrap;gap:12px}.lh-recommendation>div{flex:1 1 calc(100% - 56px);min-width:190px}.lh-recommendation>.rg-button{margin-left:54px}.lh-recruitment-summary{gap:10px}.lh-recommendation small{font-size:10px}.lh-pending-invites>div{align-items:flex-start;flex-direction:column;gap:2px}}
+.lh-interest-choices{border:0;margin:16px 0;padding:0;min-width:0}
+.lh-interest-choices legend{font-weight:700;color:#315b41;font-size:13px}
+.lh-interest-choices p{margin:5px 0 9px}

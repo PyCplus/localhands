@@ -1,0 +1,19 @@
+.lh-opportunity-tile { position: relative; display: grid; min-width: 0; }
+.lh-opportunity-tile > .rg-opportunity-card { width: 100%; }
+.lh-save-opportunity.compact { position: absolute; top: 10px; right: 10px; z-index: 1; width: 39px; padding: 0; border-radius: 9px; }
+.lh-detail-actions { display: flex; align-items: start; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.lh-share-opportunity { max-width: 100%; min-width: 0; }
+.lh-share-opportunity input { min-width: min(320px,70vw); }
+@media (max-width: 760px) {
+  .lh-save-opportunity.compact { top: 7px; right: 7px; width: 32px; min-height: 32px; border-radius: 7px; }
+}
+.lh-save-opportunity.lh-saved { color: #244e3b; border-color: #9ec09c; }
+.lh-bookmark-pop { animation: lh-bookmark-pop 420ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes lh-bookmark-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.32) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh-bookmark-pop { animation: none; }
+}

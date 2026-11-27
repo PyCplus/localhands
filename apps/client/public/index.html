@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fcfbf7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>LocalHands | Turn Community Needs Into Action</title>
+    <meta name="description" content="LocalHands connects people who want to help with nearby needs and coordinates volunteers, supplies, and tasks so communities can turn intentions into verified results." />
+    <meta property="og:title" content="LocalHands | Turn Community Needs Into Action" />
+    <meta property="og:description" content="Find where you're needed. Bring people together. Make change happen." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://localhands.ameliorateconditions.com/" />
+    <meta property="og:image" content="https://localhands.ameliorateconditions.com/assets/localhands-social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LocalHands logo and tagline, Turn community needs into action" />
+    <link rel="icon" type="image/svg+xml" href="/localhands.svg" />
+    <link rel="apple-touch-icon" href="/localhands.svg" />
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          if (localStorage.getItem('localhands.theme') === 'dark') theme = 'dark';
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#101913';
+      })();
+    </script>
+    <style id="expo-reset">
+      html, body { min-height: 100%; }
+      html { color-scheme: light; background: #fcfbf7; }
+      html[data-theme="dark"] { color-scheme: dark; background: #101913; }
+      body { margin: 0; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+      #root { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; flex: 1; }
+    </style>
+  </head>
+  <body>
+    <noscript>Enable JavaScript to use LocalHands.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
+
+
+

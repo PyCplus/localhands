@@ -1,0 +1,16 @@
+.lh-mission-fields { min-width: 0; }
+.lh-mission-fields legend { padding: 0 6px; font-weight: 700; }
+.lh-mission-heading, .lh-mission-time { display: flex; align-items: flex-start; gap: 10px; }
+.lh-mission-heading svg, .lh-mission-time svg { color: #5b7d4b; flex: 0 0 auto; }
+.lh-mission-heading p, .lh-mission-work p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lh-mission-time { margin-block: 13px; }
+.lh-mission-summary ul { padding-inline-start: 20px; }
+.lh-mission-work { margin-block: 12px; padding: 12px; border: 1px solid var(--rg-line); border-radius: 8px; min-width: 0; }
+.lh-mission-work p { margin-block: 8px; }
+.lh-mission-work .rg-checkbox { display: flex; margin-block: 8px; align-items: baseline; }
+.rg-host-person:has(.lh-mission-work) { flex-wrap: wrap; }
+.rg-host-person > .lh-mission-work { display: block; flex-basis: 100%; }
+.lh-supply-rules { padding: 10px 12px; margin-block: 8px; border: 1px solid var(--rg-line); border-radius: 8px; }
+.lh-supply-rules ul { margin-block: 5px; padding-inline-start: 19px; }
+.lh-supply-rules p { margin-block: 5px; }
+.lh-supply-ledger { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-block: 7px; font-size: .75rem; }

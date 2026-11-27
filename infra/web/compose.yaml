@@ -1,0 +1,55 @@
+name: localhands
+x-runtime: &runtime
+  image: localhands:${LOCALHANDS_RELEASE:-release}
+  build: ../..
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *runtime
+    env_file: ./production.env
+    environment:
+      COOKIE_SECURE: "true"
+      LOCALHANDS_HACKATHON_DEMO: "0"
+      LOCALHANDS_PUBLIC_RELEASE: "1"
+      LOCALHANDS_SHARED_DEMO: "1"
+      ALLOWED_ORIGINS: https://localhands.ameliorateconditions.com
+
+  notifications:
+    <<: *runtime
+    env_file: ./production.env
+    environment:
+      PYTHONPATH: /app/services/api
+      LOCALHANDS_PUBLIC_RELEASE: "1"
+    command: ["services/api/.venv/bin/python", "-m", "app.notification_worker"]
+
+  demo:
+    <<: *runtime
+    environment:
+      AUTH_MODE: local
+      DATABASE_URL: sqlite:////tmp/localhands-demo.db
+      LOCALHANDS_HACKATHON_DEMO: "1"
+      COOKIE_SECURE: "true"
+      NOTIFICATION_EMAIL_ENABLED: "0"
+      LOCALHANDS_SHARED_DEMO: "1"
+      ALLOWED_ORIGINS: https://localhands.ameliorateconditions.com
+    tmpfs:
+      - /tmp:size=512m
+
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - config:/config
+    depends_on:
+      - web
+      - demo
+
+volumes:
+  certificates:
+  config:
