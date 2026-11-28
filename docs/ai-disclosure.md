@@ -1,15 +1,17 @@
-# AI-use disclosure — draft for the team to review
+# LocalHands AI-use disclosure
 
-Ethan Barrett made the product planning and architecture decisions for LocalHands. Codex helped document those decisions in `AGENTS.md` and assisted with the interface, application code, backend rules, tests, and documentation.
+*Ethan Barrett · CSC Winter Sparkathon*
 
-The later community-platform expansion was also assisted by Codex: opportunity discovery, event/goal details, volunteer roles, supplies, private profiles/location filters, contribution recognition, badges, rankings, and targeted in-app announcements. The included community-garden, workshop, and food-drive examples are explicitly labeled sample/template content. Their artwork is hand-authored SVG in source, not evidence of real events. Real contribution totals come from host-confirmed database entries rather than generated examples.
+I made LocalHands’ product planning and architecture decisions and implemented its core algorithms for task validation, volunteer matching, and recovery after a cancellation. I used Google’s OR-Tools CP-SAT library to solve the constraint models I implemented.
 
-The current application includes manual planning and a labeled programming-workshop template. It has an optional planning-service adapter boundary, but no live AI provider is configured or verified. Do not describe the starter template as AI planning during the demo.
+## What I built
 
-Volunteer assignment is computed by Google's OR-Tools CP-SAT mathematical optimizer. It is not an AI-generated list. The backend enforces required skills, capacity, project participation, declined-task exclusions, and preserved commitments. Humans approve invitations and accept work.
+- **Task plan validation.** I wrote a dependency graph validator that follows each task’s prerequisites and detects cycles. It also rejects duplicate task IDs and references to tasks outside the plan. The application checks those prerequisites before allowing work to be marked complete. [Task validation source](../services/api/app/domain.py#L23)
+- **Volunteer assignment.** I modeled each eligible task–volunteer pair as a yes-or-no decision. The solver maximizes the number of covered tasks subject to requirements such as skills, available time, and prior declines. Pending invitations and accepted assignments are fixed in the model, and completed work counts toward the volunteer’s time budget. [Assignment source](../services/api/app/domain.py#L74) · [Solver explanation](solver.md)
+- **Replacement matching.** For a vacancy, I implemented checks for opt-in, required skills, remaining time, location fit, and known schedule conflicts. The solver seeks to fill as many open places as possible. If it proves that coverage is optimal and time remains, it seeks the best candidate fit at that coverage. Confirmed volunteers keep their assignments. The host decides whom to invite, and the replacement decides whether to accept. The Guided Demo shows this workflow when the fictional garden’s carpenter cancels. [Recruitment source](../services/api/app/recruitment_engine.py#L62) · [Guided Demo](https://localhands.ameliorateconditions.com/demo?demo=1&fresh=1)
 
-Codex performed TypeScript/build checks, automated Python domain/API tests, and browser inspection. These checks do not replace team understanding, real-user testing, hosted deployment verification, or native device testing.
+## Where I used AI assistance
 
-Before submission, the team should be able to explain: what a directed acyclic graph is; how cycles are detected; what the solver variables/constraints mean; how proposal, invitation, and commitment differ; why accepted work stays fixed during recovery; what data is persisted; and what remains incomplete.
+I used OpenAI Codex to help develop the interface and supporting application code, debug behavior, write tests and documentation, and build the demo’s fictional scenarios. Codex helped document my decisions in `AGENTS.md` and verify flows with TypeScript, Python, and browser checks.
 
-Technologies used: TypeScript, React, React Native/Expo/Expo Router (web export), CSS, Lucide icons, Python, FastAPI, Pydantic, SQLAlchemy, SQLite, Supabase PostgreSQL, OR-Tools CP-SAT, Pytest, httpx, pnpm, uv, Google Fonts (DM Sans and Manrope), and prepared Docker/GitHub Actions configuration. The hackathon demo uses a temporary SQLite database. Codex helped implement its fictional fixtures and verify the signup, recommendations, host recruitment, and recovery flows through the app.
+The submitted app runs matching and recovery through OR-Tools with explicit constraints. The demo runs those algorithms on fictional records in an isolated database. Task plans can be created manually or started from a labeled workshop template. The optional generative AI planning adapter is unconfigured in the hosted app.
