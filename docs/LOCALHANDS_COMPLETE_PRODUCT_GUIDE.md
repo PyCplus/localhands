@@ -996,7 +996,7 @@ The demo runs the application screens, storage, and solver against fictional nei
 
 ### Where did the project use AI?
 
-ChatGPT and Codex assisted development, including planning, code and interface work, debugging, tests, and written materials. The team should identify the pieces it reviewed, changed, or can explain. Runtime task matching uses OR-Tools and explicit constraints. Sample templates are labeled, and the production planning adapter currently reports an unconfigured provider. [AI-use disclosure](ai-disclosure.md)
+Ethan Barrett made the product planning and architecture decisions. ChatGPT and Codex assisted with code, interface work, debugging, tests, and written materials. Runtime task matching uses OR-Tools and explicit constraints. Sample templates are labeled, and the production planning adapter currently reports an unconfigured provider. [AI-use disclosure](ai-disclosure.md)
 
 ### What would you build next?
 

@@ -1,6 +1,6 @@
 # AI-use disclosure — draft for the team to review
 
-Codex assisted with product planning, architecture, the AGENTS.md guide, interface design, application code, backend domain rules, tests, and documentation. The team should review this statement, add any other assistants/tools used, and describe the work and decisions they personally performed before submitting it.
+Ethan Barrett made the product planning and architecture decisions for LocalHands. Codex helped document those decisions in `AGENTS.md` and assisted with the interface, application code, backend rules, tests, and documentation.
 
 The later community-platform expansion was also assisted by Codex: opportunity discovery, event/goal details, volunteer roles, supplies, private profiles/location filters, contribution recognition, badges, rankings, and targeted in-app announcements. The included community-garden, workshop, and food-drive examples are explicitly labeled sample/template content. Their artwork is hand-authored SVG in source, not evidence of real events. Real contribution totals come from host-confirmed database entries rather than generated examples.
 
